@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="African Safaris Restaurant — Experience the bold flavours of Africa. Authentic African cuisine, open-fire cooking, and a safari dining atmosphere in Nairobi, Kenya." />
+  <meta name="keywords" content="African Safaris Restaurant, African food, Nairobi restaurant, nyama choma, jollof rice, safari dining, African cuisine Kenya" />
+  <meta name="author" content="African Safaris Restaurant" />
+  <title>African Safaris Restaurant | Where the Wild Flavours Roam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C8862A;
+      --gold-light: #E5A84A;
+      --earth: #3B2314;
+      --earth-light: #5C3820;
+      --green: #4A6741;
+      --cream: #F5EDD6;
+      --cream-dark: #EAD9B8;
+      --white: #FFFFFF;
+      --text-dark: #1A0F08;
+      --text-mid: #5C3820;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(59,35,20,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(200,134,42,0.15);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); letter-spacing: 0.04em; text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold) !important; color: var(--earth) !important; padding: 10px 20px; border-radius: 2px; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* ── SHARED ── */
+    section { padding: 100px 60px; }
+    .section-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 14px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 52px); color: var(--earth); line-height: 1.15; margin-bottom: 16px; }
+    .section-sub { font-size: 16px; color: var(--text-mid); line-height: 1.7; max-width: 580px; font-weight: 300; }
+    .divider { width: 60px; height: 2px; background: var(--gold); margin: 20px 0 36px; }
+    .divider-center { margin: 20px auto 36px; }
+    .btn-primary { background: var(--gold); color: var(--earth); padding: 16px 36px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: background 0.2s, transform 0.15s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline-dark { border: 1px solid var(--gold); color: var(--gold); padding: 14px 32px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; display: inline-block; }
+    .btn-outline-dark:hover { background: var(--gold); color: var(--earth); }
+
+    /* ══════════════════════════════
+       PAGE 1 — HOME
+    ══════════════════════════════ */
+    #home {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; background: var(--earth); overflow: hidden;
+      padding: 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(200,134,42,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 30%, rgba(74,103,65,0.15) 0%, transparent 50%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 40px);
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('C:\Users\HP\Desktop\AFRICAN SAFARIS\IMAGE\hero.jpg') center/cover no-repeat;
+      opacity: 0.22;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 140px 24px 120px; max-width: 860px; animation: fadeUp 1s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(200,134,42,0.4); padding: 6px 18px; border-radius: 2px; margin-bottom: 28px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 7vw, 88px); color: var(--cream); line-height: 1.06; margin-bottom: 24px; font-weight: 700; }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p { font-size: 18px; color: rgba(245,237,214,0.75); max-width: 560px; margin: 0 auto 44px; line-height: 1.7; font-weight: 300; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-hero-outline { border: 1px solid rgba(245,237,214,0.4); color: var(--cream); padding: 16px 36px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; display: inline-block; }
+    .btn-hero-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-strip { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(200,134,42,0.1); border-top: 1px solid rgba(200,134,42,0.2); padding: 16px 60px; display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; }
+    .strip-item { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,237,214,0.55); font-weight: 700; }
+    .strip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.5; }
+
+    /* Features row */
+    .features { background: var(--white); }
+    .features-header { text-align: center; margin-bottom: 64px; }
+    .features-header .section-sub { margin: 0 auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+    .feature-card { padding: 40px 32px; background: var(--cream); border-radius: 4px; border-top: 3px solid var(--gold); transition: transform 0.25s; }
+    .feature-card:hover { transform: translateY(-6px); }
+    .feature-icon { font-size: 32px; margin-bottom: 20px; }
+    .feature-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--earth); margin-bottom: 12px; }
+    .feature-card p { font-size: 15px; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
+
+    /* Testimonials */
+    .testimonials { background: var(--cream-dark); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; max-width: 1100px; margin-top: 0; }
+    .tcard { background: var(--white); padding: 36px 32px; border-radius: 4px; position: relative; }
+    .tcard::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 72px; color: var(--gold); opacity: 0.2; position: absolute; top: 8px; left: 22px; line-height: 1; }
+    .tcard p { font-size: 15px; color: var(--text-mid); line-height: 1.75; margin-bottom: 20px; padding-top: 28px; font-style: italic; font-weight: 300; }
+    .tcard-author { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--earth); }
+    .stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; }
+
+    /* CTA */
+    .cta-band { background: var(--green); text-align: center; padding: 90px 60px; }
+    .cta-band .section-title { color: var(--cream); margin-bottom: 16px; }
+    .cta-band p { color: rgba(245,237,214,0.75); font-size: 17px; margin-bottom: 36px; font-weight: 300; }
+
+    /* ══════════════════════════════
+       PAGE 2 — MENU
+    ══════════════════════════════ */
+    #menu { background: var(--earth); }
+    .menu-header { text-align: center; margin-bottom: 70px; }
+    .menu-header .section-title { color: var(--cream); }
+    .menu-header .section-sub { color: rgba(245,237,214,0.65); margin: 0 auto; }
+    .menu-category { margin-bottom: 64px; }
+    .menu-category-title { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); margin-bottom: 8px; padding-bottom: 16px; border-bottom: 1px solid rgba(200,134,42,0.25); }
+    .menu-category-sub { font-size: 13px; color: rgba(245,237,214,0.45); margin-bottom: 28px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .menu-items-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2px; }
+    .mitem { background: rgba(255,255,255,0.03); padding: 28px 24px; border: 1px solid rgba(200,134,42,0.12); transition: background 0.2s; display: flex; gap: 16px; align-items: flex-start; }
+    .mitem:hover { background: rgba(200,134,42,0.07); }
+    .mitem-body { flex: 1; }
+    .mitem-price { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.06em; }
+    .mitem h4 { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--cream); margin-bottom: 8px; }
+    .mitem p { font-size: 13px; color: rgba(245,237,214,0.5); line-height: 1.65; font-weight: 300; }
+    .mitem-img { width: 80px; height: 80px; border-radius: 4px; object-fit: cover; flex-shrink: 0; background: rgba(200,134,42,0.15); }
+    .sides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .side-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(200,134,42,0.12); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .side-item span { font-size: 14px; color: var(--cream); }
+    .side-item strong { font-size: 14px; color: var(--gold); font-weight: 700; }
+    .side-item em { font-size: 12px; color: rgba(245,237,214,0.4); display: block; margin-top: 3px; font-style: normal; }
+    .drinks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .drink-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(200,134,42,0.12); padding: 20px; }
+    .drink-item h5 { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--cream); margin-bottom: 6px; }
+    .drink-item p { font-size: 12px; color: rgba(245,237,214,0.45); line-height: 1.5; font-weight: 300; }
+    .drink-price { font-size: 14px; color: var(--gold); font-weight: 700; margin-top: 10px; }
+
+    /* ══════════════════════════════
+       PAGE 3 — ABOUT US
+    ══════════════════════════════ */
+    #about { background: var(--cream); }
+    .about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 90px; }
+    .about-img-box { background: var(--earth-light); border-radius: 4px; min-height: 420px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .about-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-placeholder { color: rgba(245,237,214,0.2); font-family: 'Playfair Display', serif; font-size: 18px; text-align: center; padding: 40px; }
+    .about-text .section-sub { margin-bottom: 24px; }
+    .about-text p { font-size: 15px; color: var(--text-mid); line-height: 1.8; font-weight: 300; margin-bottom: 16px; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 90px; }
+    .value-card { background: var(--white); padding: 36px 30px; border-radius: 4px; border-left: 3px solid var(--gold); }
+    .value-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--earth); margin-bottom: 12px; }
+    .value-card p { font-size: 14px; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
+    .team-section { margin-bottom: 64px; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .team-card { background: var(--white); border-radius: 4px; overflow: hidden; }
+    .team-photo { height: 220px; background: var(--earth-light); display: flex; align-items: center; justify-content: center; }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-photo-placeholder { color: rgba(245,237,214,0.25); font-size: 48px; }
+    .team-info { padding: 24px 26px; }
+    .team-info h4 { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--earth); margin-bottom: 4px; }
+    .team-role { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
+    .team-info p { font-size: 13px; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+    .awards-strip { background: var(--earth); padding: 36px 60px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center; }
+    .award-item { text-align: center; }
+    .award-item h5 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); margin-bottom: 4px; }
+    .award-item p { font-size: 12px; color: rgba(245,237,214,0.45); letter-spacing: 0.06em; }
+
+    /* ══════════════════════════════
+       PAGE 4 — GALLERY
+    ══════════════════════════════ */
+    #gallery { background: var(--white); }
+    .gallery-header { text-align: center; margin-bottom: 56px; }
+    .gallery-header .section-sub { margin: 0 auto; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1100px; margin: 0 auto 48px; }
+    .gallery-item { border-radius: 4px; overflow: hidden; position: relative; background: var(--cream-dark); aspect-ratio: 4/3; }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; min-height: 400px; }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: var(--text-mid); min-height: 200px; }
+    .gallery-placeholder span { font-size: 28px; opacity: 0.4; }
+    .gallery-placeholder p { font-size: 12px; opacity: 0.5; text-align: center; padding: 0 16px; font-weight: 300; }
+    .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(30,15,5,0.85)); padding: 20px 16px 14px; opacity: 0; transition: opacity 0.3s; }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+    .gallery-caption p { font-size: 12px; color: var(--cream); font-weight: 300; }
+    .gallery-quote { background: var(--earth); padding: 60px; text-align: center; }
+    .gallery-quote blockquote { font-family: 'Playfair Display', serif; font-size: clamp(20px, 3vw, 30px); color: var(--cream); font-style: italic; max-width: 700px; margin: 0 auto 16px; line-height: 1.5; }
+    .gallery-quote cite { font-size: 13px; color: var(--gold); font-style: normal; font-weight: 700; letter-spacing: 0.08em; }
+
+    /* ══════════════════════════════
+       PAGE 5 — CONTACT
+    ══════════════════════════════ */
+    #contact { background: var(--cream-dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--earth); margin-bottom: 32px; }
+    .contact-detail { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
+    .contact-icon { width: 42px; height: 42px; background: var(--earth); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .contact-detail-body h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .contact-detail-body p, .contact-detail-body a { font-size: 14px; color: var(--text-mid); line-height: 1.7; text-decoration: none; font-weight: 300; }
+    .contact-detail-body a:hover { color: var(--gold); }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+    .hours-row { font-size: 13px; color: var(--text-mid); font-weight: 300; }
+    .hours-row strong { color: var(--earth); font-weight: 700; }
+    .social-links { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .social-link { font-size: 12px; color: var(--earth); font-weight: 700; letter-spacing: 0.06em; text-decoration: none; border: 1px solid rgba(59,35,20,0.25); padding: 6px 14px; border-radius: 2px; transition: all 0.2s; }
+    .social-link:hover { background: var(--earth); color: var(--gold); }
+
+    /* Reservation Form */
+    .contact-form { background: var(--white); padding: 48px 40px; border-radius: 4px; }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--earth); margin-bottom: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 16px; border: 1px solid rgba(59,35,20,0.2); border-radius: 2px;
+      font-family: 'Lato', sans-serif; font-size: 14px; color: var(--text-dark);
+      background: var(--cream); transition: border-color 0.2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-submit { width: 100%; padding: 16px; background: var(--earth); color: var(--gold); font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; transition: background 0.2s; }
+    .form-submit:hover { background: var(--earth-light); }
+    .form-note { font-size: 12px; color: var(--text-mid); margin-top: 14px; text-align: center; line-height: 1.6; font-weight: 300; }
+
+    /* Map placeholder */
+    .map-section { background: var(--earth-light); height: 280px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
+    .map-section p { color: rgba(245,237,214,0.5); font-size: 14px; font-weight: 300; }
+    .map-section strong { color: var(--gold); font-size: 16px; font-family: 'Playfair Display', serif; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--earth); padding: 48px 60px 28px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { font-size: 24px; display: block; margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; color: rgba(245,237,214,0.45); line-height: 1.7; font-weight: 300; max-width: 280px; }
+    .footer-col h5 { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 13px; color: rgba(245,237,214,0.5); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(200,134,42,0.15); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 12px; color: rgba(245,237,214,0.3); letter-spacing: 0.04em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .about-intro { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.tall { grid-row: span 1; min-height: 200px; }
+      .gallery-item.wide { grid-column: span 1; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+      .awards-strip { padding: 36px 24px; }
+      .hero-strip { padding: 14px 24px; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .cta-band { padding: 64px 24px; }
+      footer { padding: 40px 24px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav>
+  <a href="#home" class="nav-logo">African Safaris</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — HOME
+══════════════════════════════════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Est. 2010 &nbsp;·&nbsp; Nairobi, Kenya</span>
+    <h1>Where the Wild<br /><em>Flavours</em> Roam</h1>
+    <p>Experience the taste of Africa — bold spices, open-fire cooking, and the soul of the savannah on every plate.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Reserve Your Table</a>
+      <a href="#menu" class="btn-hero-outline">Explore Our Menu</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <span class="strip-item">Open Daily</span>
+    <div class="strip-dot"></div>
+    <span class="strip-item">11am – 11pm</span>
+    <div class="strip-dot"></div>
+    <span class="strip-item">Karen, Nairobi</span>
+    <div class="strip-dot"></div>
+    <span class="strip-item">+254 700 123 456</span>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="features-header">
+    <span class="section-tag">Why Dine With Us</span>
+    <h2 class="section-title">An Experience Like No Other</h2>
+    <div class="divider divider-center"></div>
+    <p class="section-sub">From the first bite to the last sip, every detail is crafted to honour the beauty and richness of African food culture.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🍽️</div>
+      <h3>Authentic African Cuisine</h3>
+      <p>From slow-cooked nyama choma to spiced tagines, every dish tells a story rooted in African tradition spanning 54 nations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌅</div>
+      <h3>Safari Dining Atmosphere</h3>
+      <p>Step into an open-air dining space inspired by the great plains, baobab trees, and the warm glow of African sunsets.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h3>Farm to Table Freshness</h3>
+      <p>We source locally from African farms — fresh, seasonal, and full of natural flavour every single day of the year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <span class="section-tag">Guest Reviews</span>
+  <h2 class="section-title">What Our Guests Say</h2>
+  <div class="divider"></div>
+  <div class="testimonials-grid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>Absolutely unforgettable. The grilled nyama choma and the sunset view felt like being on a real safari. We will be back every month!</p>
+      <span class="tcard-author">— James M., Nairobi</span>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>The best African dining experience I have ever had. The ugali and oxtail stew were absolutely out of this world. Highly recommend.</p>
+      <span class="tcard-author">— Aisha T., Dar es Salaam</span>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>Rich flavours, warm hospitality, and a beautiful atmosphere that transports you to the heart of Africa. Truly a magical experience.</p>
+      <span class="tcard-author">— David K., Kampala</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <span class="section-tag">Book Your Experience</span>
+  <h2 class="section-title">Ready for a Safari Dining Experience?</h2>
+  <p>Book your table today and let Africa's finest flavours come to you.</p>
+  <a href="#contact" class="btn-primary">Book a Table Now</a>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — MENU
+══════════════════════════════════════ -->
+<section id="menu">
+  <div class="menu-header">
+    <span class="section-tag">Our Safari Menu</span>
+    <h2 class="section-title" style="color:var(--cream)">Bold. Earthy. Unforgettable.</h2>
+    <div class="divider divider-center"></div>
+    <p class="section-sub">Inspired by the flavours of East, West, and Southern Africa.</p>
+  </div>
+
+  <!-- Starters -->
+  <div class="menu-category">
+    <h3 class="menu-category-title">Starters</h3>
+    <p class="menu-category-sub">Begin your safari</p>
+    <div class="menu-items-grid">
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$6</p>
+          <h4>Samosa Trio</h4>
+          <p>Crispy pastry filled with spiced minced beef, lentils, or vegetables. Served with tamarind dipping sauce.</p>
+        </div>
+        <img src="images/samosa.jpg" alt="Samosa Trio" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$9</p>
+          <h4>Suya Skewers</h4>
+          <p>West African grilled beef skewers coated in groundnut spice blend. Served with sliced onions and tomato.</p>
+        </div>
+        <img src="images/suya.jpg" alt="Suya Skewers" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$5</p>
+          <h4>Peanut Soup Shot</h4>
+          <p>A rich, warming West African groundnut soup served as an elegant tasting shot with chilli oil drizzle.</p>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$7</p>
+          <h4>Avocado & Mango Salad</h4>
+          <p>Fresh sliced avocado and ripe mango, tossed with lime, red onion, coriander, and a chilli-honey dressing.</p>
+        </div>
+        <img src="images/avocado-salad.jpg" alt="Avocado Mango Salad" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Mains -->
+  <div class="menu-category">
+    <h3 class="menu-category-title">Main Courses</h3>
+    <p class="menu-category-sub">The heart of the safari</p>
+    <div class="menu-items-grid">
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$22</p>
+          <h4>Nyama Choma Platter</h4>
+          <p>East Africa's most beloved dish. Slow-roasted goat or beef over open flame with kachumbari salsa and ugali.</p>
+        </div>
+        <img src="C:\Users\HP\Desktop\AFRICAN SAFARIS\IMAGE\nyama-choma.jpg" alt="Nyama Choma" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$18</p>
+          <h4>Jollof Rice & Grilled Chicken</h4>
+          <p>West African smoky jollof rice in a tomato and pepper base, with marinated grilled chicken and fried plantain.</p>
+        </div>
+        <img src="C:\Users\HP\Desktop\AFRICAN SAFARIS\IMAGE\jollof-rice.jpg" alt="Jollof Rice" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$24</p>
+          <h4>Lamb Tagine</h4>
+          <p>North African slow-cooked lamb with apricots, almonds, preserved lemon, and aromatic spices over couscous.</p>
+        </div>
+        <img src="C:\Users\HP\Desktop\AFRICAN SAFARIS\IMAGE\tagine.jpg" alt="Lamb Tagine" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$20</p>
+          <h4>Tilapia wa Nazi</h4>
+          <p>Whole fresh tilapia cooked in a creamy coconut and tomato sauce with Kenyan spices. Served with steamed rice.</p>
+        </div>
+        <img src="images/tilapia.jpg" alt="Tilapia wa Nazi" class="mitem-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$19</p>
+          <h4>Cape Malay Curry</h4>
+          <p>A fragrant South African curry of chicken or chickpeas in a sweet, spiced sauce with turmeric yellow rice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sides -->
+  <div class="menu-category">
+    <h3 class="menu-category-title">Sides & Extras</h3>
+    <p class="menu-category-sub">African staples to complete your plate</p>
+    <div class="sides-grid">
+      <div class="side-item"><div><span>Ugali</span><em>Traditional maize meal</em></div><strong>$3</strong></div>
+      <div class="side-item"><div><span>Fried Plantain</span><em>Sweet and golden</em></div><strong>$4</strong></div>
+      <div class="side-item"><div><span>Sukuma Wiki</span><em>Kenyan braised greens</em></div><strong>$4</strong></div>
+      <div class="side-item"><div><span>Coconut Rice</span><em>Fragrant coconut milk rice</em></div><strong>$4</strong></div>
+      <div class="side-item"><div><span>Kachumbari</span><em>Fresh tomato & onion salsa</em></div><strong>$3</strong></div>
+    </div>
+  </div>
+
+  <!-- Desserts -->
+  <div class="menu-category">
+    <h3 class="menu-category-title">Desserts</h3>
+    <p class="menu-category-sub">Sweet end to the safari</p>
+    <div class="menu-items-grid">
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$5</p>
+          <h4>Mandazi</h4>
+          <p>East African fried dough, lightly sweet and spiced with cardamom. Served with honey dipping sauce.</p>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$7</p>
+          <h4>Malva Pudding</h4>
+          <p>A classic South African baked dessert — warm, sticky, and served with vanilla custard or cream.</p>
+        </div>
+      </div>
+      <div class="mitem">
+        <div class="mitem-body">
+          <p class="mitem-price">$6</p>
+          <h4>Hibiscus Sorbet</h4>
+          <p>A refreshing sorbet made from dried hibiscus flowers. Light, floral, and perfectly African.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drinks -->
+  <div class="menu-category">
+    <h3 class="menu-category-title">Safari Drinks</h3>
+    <p class="menu-category-sub">From the bar to your table</p>
+    <div class="drinks-grid">
+      <div class="drink-item">
+        <h5>Dawa Cocktail</h5>
+        <p>Kenyan classic: vodka, honey, lime, and crushed ice.</p>
+        <p class="drink-price">$8</p>
+      </div>
+      <div class="drink-item">
+        <h5>Baobab Lemonade</h5>
+        <p>Tangy baobab fruit blended with lemon, ginger, and honey.</p>
+        <p class="drink-price">$5</p>
+      </div>
+      <div class="drink-item">
+        <h5>Masala Chai</h5>
+        <p>Spiced East African tea with ginger, cardamom, and cinnamon.</p>
+        <p class="drink-price">$4</p>
+      </div>
+      <div class="drink-item">
+        <h5>Tamarind Juice</h5>
+        <p>A sweet and tart African favourite served chilled over ice.</p>
+        <p class="drink-price">$4</p>
+      </div>
+      <div class="drink-item">
+        <h5>Fresh Passion Fruit Juice</h5>
+        <p>Squeezed daily from local Kenyan passion fruits.</p>
+        <p class="drink-price">$5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — ABOUT US
+══════════════════════════════════════ -->
+<section id="about">
+  <span class="section-tag">Our Story</span>
+  <h2 class="section-title">Born from a Love of Africa</h2>
+  <div class="divider"></div>
+
+  <div class="about-intro">
+    <div class="about-img-box">
+      <img src="C:\Users\HP\Desktop\AFRICAN SAFARIS\IMAGE\interior.jpg" alt="African Safaris Restaurant Interior" onerror="this.style.display='none'" />
+      <div class="about-img-placeholder">
+        <p>Add your restaurant interior photo here<br /><small>images/interior.jpg</small></p>
+      </div>
+    </div>
+    <div class="about-text">
+      <h3 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--earth);margin-bottom:20px;">Where It All Began</h3>
+      <p>African Safaris Restaurant was founded in 2010 by Chef Amara Osei and restaurateur Leila Mwangi — two passionate believers that African cuisine deserved a world-class stage.</p>
+      <p>Growing up across Kenya, Ghana, and South Africa, they shared one dream: to build a place where the richness of African food culture could be experienced, celebrated, and shared with the world.</p>
+      <p>Today, African Safaris is more than a restaurant. It is a journey — a gathering place where stories are told, traditions are honoured, and every meal feels like a celebration of the continent we love.</p>
+      <a href="#contact" class="btn-outline-dark" style="margin-top:12px;">Reserve Your Table</a>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="values-grid">
+    <div class="value-card">
+      <h4>Our Heritage</h4>
+      <p>We honour the roots of African cooking — open-fire techniques, hand-ground spices, and recipes passed down through generations across 54 nations.</p>
+    </div>
+    <div class="value-card">
+      <h4>Our Community</h4>
+      <p>We partner with local African farmers, fishermen, and suppliers to keep our ingredients fresh, ethical, and deeply connected to the land.</p>
+    </div>
+    <div class="value-card">
+      <h4>Our Hospitality</h4>
+      <p>In Africa, a guest is a gift. Every person who walks through our doors is welcomed with warmth, generosity, and a seat at our table.</p>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="team-section">
+    <span class="section-tag">Meet the Team</span>
+    <h2 class="section-title">The People Behind the Flavours</h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="images/chef-amara.jpg" alt="Chef Amara Osei" onerror="this.style.display='none'" />
+          <div class="team-photo-placeholder">👨‍🍳</div>
+        </div>
+        <div class="team-info">
+          <h4>Chef Amara Osei</h4>
+          <span class="team-role">Head Chef & Co-Founder</span>
+          <p>Born in Accra, Ghana. Trained in Lagos and Cape Town. Amara's cooking draws from 15 years of exploring African kitchens from Marrakech to Mombasa.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="images/leila.jpg" alt="Leila Mwangi" onerror="this.style.display='none'" />
+          <div class="team-photo-placeholder">👩‍💼</div>
+        </div>
+        <div class="team-info">
+          <h4>Leila Mwangi</h4>
+          <span class="team-role">Restaurant Director & Co-Founder</span>
+          <p>From Nairobi, Kenya. Leila brings the spirit of African hospitality to every detail — from décor to service to storytelling.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">
+          <img src="images/kwame.jpg" alt="Kwame Asante" onerror="this.style.display='none'" />
+          <div class="team-photo-placeholder">👨‍🍳</div>
+        </div>
+        <div class="team-info">
+          <h4>Kwame Asante</h4>
+          <span class="team-role">Sous Chef</span>
+          <p>Kwame specialises in West African coastal cuisine and open-fire techniques. His jollof rice has a waiting list.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards -->
+<div class="awards-strip">
+  <div class="award-item"><h5>Best African Restaurant</h5><p>Nairobi Food Awards 2022</p></div>
+  <div class="strip-dot" style="opacity:0.4;background:var(--gold)"></div>
+  <div class="award-item"><h5>Top 10 Restaurants — East Africa</h5><p>Travel & Taste Magazine 2023</p></div>
+  <div class="strip-dot" style="opacity:0.4;background:var(--gold)"></div>
+  <div class="award-item"><h5>Michelin Recommended</h5><p>2024</p></div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — GALLERY
+══════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-title">A Visual Safari</h2>
+    <div class="divider divider-center"></div>
+    <p class="section-sub">A visual journey through the tastes, textures, and soul of African Safaris Restaurant.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item tall">
+      <img src="images/gallery-1.jpg" alt="Nyama choma on open-fire grill" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🔥</span><p>Nyama choma on open-fire grill<br /><small>Add: images/gallery-1.jpg</small></p></div>
+      <div class="gallery-caption"><p>Nyama choma on open-fire grill, golden and fragrant</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-2.jpg" alt="Lamb tagine plated" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🍲</span><p>Lamb tagine<br /><small>images/gallery-2.jpg</small></p></div>
+      <div class="gallery-caption"><p>Beautifully plated lamb tagine with golden couscous</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-3.jpg" alt="Restaurant terrace" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🌇</span><p>Outdoor terrace<br /><small>images/gallery-3.jpg</small></p></div>
+      <div class="gallery-caption"><p>Our outdoor terrace at golden hour — lanterns and candlelight</p></div>
+    </div>
+    <div class="gallery-item wide">
+      <img src="images/gallery-4.jpg" alt="Restaurant interior" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🏡</span><p>Restaurant interior<br /><small>images/gallery-4.jpg</small></p></div>
+      <div class="gallery-caption"><p>The full interior of African Safaris — warm earth tones and woven textures</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-5.jpg" alt="Suya skewers" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🍢</span><p>Suya skewers<br /><small>images/gallery-5.jpg</small></p></div>
+      <div class="gallery-caption"><p>Suya skewers fresh off the grill, served on banana leaf</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-6.jpg" alt="Dawa cocktails" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🍹</span><p>Dawa cocktails<br /><small>images/gallery-6.jpg</small></p></div>
+      <div class="gallery-caption"><p>Dawa cocktails lined up on our safari-themed bar counter</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-7.jpg" alt="Private dinner event" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>✨</span><p>Private dinner event<br /><small>images/gallery-7.jpg</small></p></div>
+      <div class="gallery-caption"><p>A private dinner event under string lights in our garden</p></div>
+    </div>
+    <div class="gallery-item">
+      <img src="images/gallery-8.jpg" alt="Jollof rice clay pot" onerror="this.style.display='none'" />
+      <div class="gallery-placeholder"><span>🍛</span><p>Jollof rice<br /><small>images/gallery-8.jpg</small></p></div>
+      <div class="gallery-caption"><p>Jollof rice served in a clay pot with grilled chicken and plantain</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-quote">
+    <blockquote>"Food is culture. At African Safaris, every plate is a portrait of the continent."</blockquote>
+    <cite>— Chef Amara Osei</cite>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — CONTACT & RESERVATION
+══════════════════════════════════════ -->
+<section id="contact">
+  <span class="section-tag">Find Us & Book</span>
+  <h2 class="section-title">Reserve Your Safari Table</h2>
+  <div class="divider"></div>
+
+  <div class="contact-grid">
+    <!-- Contact Info -->
+    <div class="contact-info">
+      <h3>We'd Love to Welcome You</h3>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-body">
+          <h4>Location</h4>
+          <p>123 Savannah Road, Karen<br />Nairobi, Kenya<br /><small style="opacity:0.6">5 minutes from Karen Shopping Centre</small></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-body">
+          <h4>Phone</h4>
+          <p><a href="tel:+254700123456">+254 700 123 456</a><br /><a href="tel:+254711987654">+254 711 987 654</a></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-body">
+          <h4>Email</h4>
+          <p><a href="mailto:hello@africansafaris.co.ke">hello@africansafaris.co.ke</a><br /><a href="mailto:reservations@africansafaris.co.ke">reservations@africansafaris.co.ke</a></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-body">
+          <h4>Opening Hours</h4>
+          <div class="hours-grid">
+            <span class="hours-row"><strong>Mon – Fri</strong></span>
+            <span class="hours-row">11:00 AM – 11:00 PM</span>
+            <span class="hours-row"><strong>Saturday</strong></span>
+            <span class="hours-row">10:00 AM – Midnight</span>
+            <span class="hours-row"><strong>Sunday</strong></span>
+            <span class="hours-row">10:00 AM – 10:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📱</div>
+        <div class="contact-detail-body">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">TikTok</a>
+            <a href="#" class="social-link">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservation Form -->
+    <div class="contact-form">
+      <h3>Make a Reservation</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+254 700 000 000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Date of Visit</label>
+          <input type="date" id="date" />
+        </div>
+        <div class="form-group">
+          <label for="time">Time Preference</label>
+          <select id="time">
+            <option value="">Select time</option>
+            <option>Lunch (11am – 3pm)</option>
+            <option>Dinner (6pm – 11pm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests">
+            <option value="">Select guests</option>
+            <option>1 – 2 guests</option>
+            <option>3 – 4 guests</option>
+            <option>5 – 6 guests</option>
+            <option>7 – 9 guests</option>
+            <option>10+ guests (call us)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="occasion">Special Occasion</label>
+          <select id="occasion">
+            <option value="">None</option>
+            <option>Birthday</option>
+            <option>Anniversary</option>
+            <option>Business Dinner</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="notes">Special Requests or Dietary Notes</label>
+        <textarea id="notes" placeholder="Any allergies, dietary requirements, or special requests..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! We will confirm your reservation within 24 hours.')">Confirm My Reservation</button>
+      <p class="form-note">For group bookings of 10 or more, please call us directly on +254 700 123 456. We will prepare something truly special for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<div class="map-section">
+  <strong>Find Us on the Map</strong>
+  <p>123 Savannah Road, Karen, Nairobi, Kenya</p>
+  <p style="font-size:12px;opacity:0.4">Replace this section with a Google Maps embed in VS Code</p>
+</div>
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">African Safaris</a>
+      <p>A celebration of African food culture. Authentic flavours, warm hospitality, and the spirit of the savannah — all in one place.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pages</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+254700123456">+254 700 123 456</a></li>
+        <li><a href="mailto:hello@africansafaris.co.ke">hello@africansafaris.co.ke</a></li>
+        <li><a href="#contact">Karen, Nairobi, Kenya</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Follow Us</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 African Safaris Restaurant &nbsp;·&nbsp; Nairobi, Kenya &nbsp;·&nbsp; All Rights Reserved</p>
+    <p>Designed with pride for the African continent.</p>
+  </div>
+</footer>
+
+</body>
+</html>
