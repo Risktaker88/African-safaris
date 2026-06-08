@@ -770,7 +770,8 @@
     </div>
 
     <!-- Reservation Form -->
-    <div class="contact-form">
+    <form class="contact-form" name="reservations" method="POST" data-netlify="true">
+  <input type="hidden" name="form-name" value="reservations" />
       <h3>Make a Reservation</h3>
       <div class="form-row">
         <div class="form-group">
@@ -827,9 +828,9 @@
         <label for="notes">Special Requests or Dietary Notes</label>
         <textarea id="notes" placeholder="Any allergies, dietary requirements, or special requests..."></textarea>
       </div>
-      <button class="form-submit" onclick="alert('Thank you! We will confirm your reservation within 24 hours.')">Confirm My Reservation</button>
+      <button type="submit" class="form-submit">Confirm My Reservation</button>
       <p class="form-note">For group bookings of 10 or more, please call us directly on +254 700 123 456. We will prepare something truly special for you.</p>
-    </div>
+    </form>
   </div>
 </section>
 
